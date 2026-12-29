@@ -3,10 +3,6 @@
  * NorCal RallyCross theme functions.
  */
 
-if (!defined('NRX_VERSION')) {
-    define('NRX_VERSION', '1.0.0');
-}
-
 require_once get_template_directory() . '/inc/shortcodes.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/template-tags.php';
@@ -44,11 +40,18 @@ function nrx_fonts_url() {
     return 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap';
 }
 
+/**
+ * The file's modification time, so browsers fetch a CSS or JS file again after it changes.
+ */
+function nrx_asset_version($file) {
+    return (string) filemtime(get_template_directory() . '/' . $file);
+}
+
 function nrx_scripts() {
     wp_enqueue_style('nrx-fonts', nrx_fonts_url(), array(), null);
-    wp_enqueue_style('nrx-style', get_stylesheet_uri(), array(), NRX_VERSION);
-    wp_enqueue_style('nrx-main', get_template_directory_uri() . '/assets/css/main.css', array('nrx-style'), NRX_VERSION);
-    wp_enqueue_script('nrx-main', get_template_directory_uri() . '/assets/js/main.js', array(), NRX_VERSION, array('in_footer' => true, 'strategy' => 'defer'));
+    wp_enqueue_style('nrx-style', get_stylesheet_uri(), array(), nrx_asset_version('style.css'));
+    wp_enqueue_style('nrx-main', get_template_directory_uri() . '/assets/css/main.css', array('nrx-style'), nrx_asset_version('assets/css/main.css'));
+    wp_enqueue_script('nrx-main', get_template_directory_uri() . '/assets/js/main.js', array(), nrx_asset_version('assets/js/main.js'), array('in_footer' => true, 'strategy' => 'defer'));
 }
 add_action('wp_enqueue_scripts', 'nrx_scripts');
 
