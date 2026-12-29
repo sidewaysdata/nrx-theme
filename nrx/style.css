@@ -1,0 +1,15 @@
+/*
+Theme Name: NorCal RallyCross
+Theme URI: https://norcalrallycross.com/
+Author: SidewaysData
+Author URI: https://sidewaysdata.com/
+Description: Theme for the NorCal RallyCross website, migrated from Squarespace. Full-bleed photo backgrounds per page (set with the page's Featured Image), a transparent header, and shortcodes for the SidewaysData events embed and venue maps.
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: nrx
+*/
+
+/* Main styles live in assets/css/main.css */

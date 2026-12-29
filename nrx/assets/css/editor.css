@@ -1,0 +1,16 @@
+/* Block editor: match front-end typography */
+body {
+    font-family: 'EB Garamond', Garamond, 'Times New Roman', serif;
+    font-size: 18px;
+    line-height: 1.75;
+    color: #111;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', 'EB Garamond', Garamond, serif;
+    font-weight: 500;
+    line-height: 1.15;
+}
+h3 { font-weight: 600; }
+a { color: #1f5f9e; }
+.nrx-schedule-list { list-style: none; padding: 0; font-size: 2.4rem; font-weight: 600; line-height: 1.15; }
+.nrx-faq-item { background: #fff; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.07); }
